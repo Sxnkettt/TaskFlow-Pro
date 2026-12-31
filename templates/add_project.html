@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Project</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f5f9;
+            padding: 40px;
+        }
+        .form-box {
+            max-width: 450px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+        }
+        input, textarea, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-box">
+        <h2>Create New Project</h2>
+        <form method="POST">
+            <label>Project Name</label>
+            <input name="name" required>
+
+            <label>Description</label>
+            <textarea name="description"></textarea>
+
+            <label>Deadline</label>
+            <input type="date" name="deadline" required>
+
+            <button type="submit">Save Project</button>
+        </form>
+        <a href="/">Back to Dashboard</a>
+    </div>
+</body>
+</html> 

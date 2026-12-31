@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow Pro | Register</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: #f1f5f9;
+            font-family: Arial, sans-serif;
+            color: #1e293b;
+        }
+        .card {
+            width: min(90%, 380px);
+            box-sizing: border-box;
+            padding: 28px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 4px 16px #00000015;
+        }
+        input, button {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin: 8px 0 16px;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        input {
+            border: 1px solid #cbd5e1;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>TaskFlow Pro</h1>
+        <h2>Register</h2>
+        {% with messages = get_flashed_messages() %}
+    {% for message in messages %}
+        <p style="background:#e2e8f0; color:#1e293b;
+                  padding:10px; border-radius:6px;">
+            {{ message }}
+        </p>
+    {% endfor %}
+{% endwith %}
+        <form method="POST" action="/register">
+            <label for="username">Username</label>
+            <input id="username" name="username"
+                   autocomplete="username" required>
+
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password"
+                   autocomplete="new-password" minlength="8" required>
+
+            <button type="submit">Register</button>
+        </form>
+        <p>Already registered? <a href="/login">Login</a></p>
+    </div>
+</body>
+</html>
